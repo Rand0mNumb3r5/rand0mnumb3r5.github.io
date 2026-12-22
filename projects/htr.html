@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handwritten Text Recognition on Historical Court Records</title> <!-- site.js replaces this from content.js -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-project="htr">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="narrow">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <p class="kicker" id="project-kicker"></p>
+      <h1 id="project-title"></h1>
+      <p class="lede" id="project-summary"></p>
+    </header>
+    <dl class="meta" id="project-meta"></dl>
+    <div id="project-gallery"></div>
+
+    <!-- ===== WRITE-UP: edit the text below freely ===== -->
+    <article class="prose">
+
+      <h2>Overview</h2>
+      <p>
+        Historical court records are handwritten, often faded, and rarely transcribed. This project evaluates
+        <strong>DTrOCR</strong>, a transformer-based OCR model, on clips from these documents to measure how well
+        current recognition models handle real historical handwriting.
+      </p>
+
+      <h2>The data</h2>
+      <p>
+        The test set is made of clips from historical handwritten court records, cropped at two levels: single
+        <strong>lines</strong> and full <strong>paragraphs</strong>. To check robustness, I also evaluate augmented
+        copies of each clip that are faded or darkened, imitating the way old documents age and scan.
+      </p>
+
+      <h2>How I evaluate</h2>
+      <ul>
+        <li><strong>Metric:</strong> character error rate (CER), comparing the model's transcription to the ground truth.</li>
+        <li><strong>Setup:</strong> a Jupyter notebook running on a GPU cluster, in a dedicated conda environment.</li>
+        <li><strong>Output:</strong> each run writes per-clip results to TSV files, so runs can be compared and analyzed later.</li>
+      </ul>
+      <p class="todo">Add how many clips are in the set, how the ground-truth transcriptions were produced, and any preprocessing.</p>
+
+      <h2>Results</h2>
+      <p class="todo">Add headline CER numbers for lines vs. paragraphs and for original vs. faded/darkened clips (image 3 in the carousel), plus one or two example transcriptions the model got wrong.</p>
+
+      <h2>How it connects to my OCR research</h2>
+      <p>
+        My <a href="ocr.html">OCR research</a> focused on printed academic documents with difficult layouts. This
+        project turns to handwriting, where the challenge is the writing itself. Both follow the same approach: fix
+        a test set, pick a metric, change one thing at a time, and measure.
+      </p>
+    </article>
+
+    <a class="next" id="project-next" href="#"></a>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../js/content.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

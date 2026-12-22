@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM-Assisted OCR for Difficult Document Layouts</title> <!-- site.js replaces this from content.js -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-project="ocr">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="narrow">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <p class="kicker" id="project-kicker"></p>
+      <h1 id="project-title"></h1>
+      <p class="lede" id="project-summary"></p>
+    </header>
+    <dl class="meta" id="project-meta"></dl>
+    <div id="project-gallery"></div>
+
+    <!-- ===== WRITE-UP: edit the text below freely ===== -->
+    <article class="prose">
+
+      <h2>Overview</h2>
+      <p>
+        Text detection gets much harder when documents have unusual layouts: multiple columns, figures, tables, and
+        mixed formatting. In this research project (September 2025 to May 2026) I engineered a custom OCR system that
+        combines deep learning with LLM reasoning to improve text-detection accuracy on a variety of academic documents.
+      </p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li>A custom OCR system that leverages deep learning together with LLM reasoning.</li>
+        <li>LLM-driven reasoning prompts that improved accuracy and robustness on challenging document layouts.</li>
+      </ul>
+      <p class="todo">Describe the pipeline in a few sentences (what the detection model does, where the LLM comes in) and add a diagram as image 2 in the carousel.</p>
+
+      <h2>How I tested it</h2>
+      <p>
+        I generated the core experimental results by running the system on more than 100 document samples. Those
+        results directly support a research publication.
+      </p>
+      <p class="todo">Name the baseline you compared against, the metric(s) you used, and how the samples were chosen.</p>
+
+      <h2>Results</h2>
+      <p class="todo">Add your headline numbers here, such as a before/after accuracy table or a chart (image 3 in the carousel), and the publication title or venue once it is public.</p>
+
+      <h2>What I learned</h2>
+      <p>
+        Prompts behave like code: small changes can help one layout and hurt another, so each change needs to be
+        measured on a fixed set of documents before it counts as an improvement. That habit of testing, measuring, and
+        iterating carries into everything else I build.
+      </p>
+      <p class="todo">Edit this reflection so it reflects what you actually took away from the project.</p>
+    </article>
+
+    <a class="next" id="project-next" href="#"></a>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../js/content.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  TEMPLATE FOR A NEW PROJECT PAGE
+  1. Copy this file to projects/<id>.html  (for example projects/my-project.html)
+  2. Change data-project below to the same <id>
+  3. Add a matching entry to PROJECTS in js/content.js (title, summary, tags, images)
+  4. Write your sections inside <article class="prose">
+
+  (GitHub Pages ignores files that start with an underscore, so this template is not published.)
+  Handy building blocks, all styled already:
+    <h2>/<h3> headings, <p>, <ul>/<ol>, <code>, <pre><code>, <blockquote>
+    <p class="todo">…</p>        yellow reminder note (hidden when SITE.showTodos is false)
+    <div class="case">…</div>     "Symptom / Diagnosis / Fix" box (see projects/hevt.html)
+    <div class="flow">…</div>     simple boxes-and-arrows diagram (see projects/hevt.html)
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project title</title> <!-- site.js replaces this from content.js -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-project="CHANGE-ME">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="narrow">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <!-- Filled in by site.js from content.js: -->
+    <header class="project-head">
+      <p class="kicker" id="project-kicker"></p>
+      <h1 id="project-title"></h1>
+      <p class="lede" id="project-summary"></p>
+    </header>
+    <dl class="meta" id="project-meta"></dl>
+    <div id="project-gallery"></div>
+
+    <article class="prose">
+      <h2>Overview</h2>
+      <p>What the project is and why it matters.</p>
+
+      <h2>What I did</h2>
+      <p>Your role, the approach, and the interesting problems you solved.</p>
+
+      <h2>Results</h2>
+      <p>What happened, with numbers or screenshots if you have them.</p>
+    </article>
+
+    <a class="next" id="project-next" href="#"></a>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../js/content.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

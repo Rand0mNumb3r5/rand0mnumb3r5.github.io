@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor Simulation for a Level 4 Autonomous Vehicle</title> <!-- site.js replaces this from content.js -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- data-project must match the project's id in js/content.js; data-root is "../" because this file is in /projects -->
+<body data-root="../" data-project="hevt">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="narrow">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <!-- Title, summary, meta row and image gallery are filled in by site.js from content.js -->
+    <header class="project-head">
+      <p class="kicker" id="project-kicker"></p>
+      <h1 id="project-title"></h1>
+      <p class="lede" id="project-summary"></p>
+    </header>
+    <dl class="meta" id="project-meta"></dl>
+    <div id="project-gallery"></div>
+
+    <!-- ===== WRITE-UP: edit the text below freely ===== -->
+    <article class="prose">
+
+      <h2>Overview</h2>
+      <p>
+        The Virginia Tech Hybrid Electric Vehicle Team (HEVT) is retrofitting a Chevrolet Blazer into a Level 4
+        functional autonomous vehicle for the EcoCAR competition. I contribute to the perception, safety, and
+        energy-efficient subsystems, support the vehicle-behavior work that feeds the autonomous control stack, and
+        coordinate design decisions with the other sub-teams.
+      </p>
+      <p>
+        Much of my recent work is getting <strong>dSPACE AURELION</strong>, a sensor-realistic simulator, to talk to the
+        rest of our toolchain, so we can test perception and control before anything runs on the car.
+      </p>
+
+      <!-- Flow diagram: plain HTML, so it is easy to edit. Each .node is a box. -->
+      <div class="flow" role="img" aria-label="AURELION sends data through V-ESI to Simulink and RTMaps">
+        <div class="node">AURELION<small>sensor-realistic simulation</small></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node">V-ESI<small>topic-like sensor messages</small></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="branch">
+          <div class="node">Simulink<small>vehicle control</small></div>
+          <div class="node">RTMaps<small>visualization and perception</small></div>
+        </div>
+      </div>
+      <p class="figure-caption">Simplified view of the setup. Simulink drives the vehicle model while RTMaps consumes sensor data, so they can run on different machines.</p>
+
+      <h2>Documentation first</h2>
+      <p>
+        AURELION documentation is hard to find. I tracked down the built-in help system and the tools folder that
+        external applications need, and I'm writing a team walkthrough (including a video) so the next person doesn't
+        have to rediscover it. AURELION can be integrated with ROS, RTMaps, and Simulink through V-ESI; a dSPACE
+        contact mentioned there may not be a ROS 2 bridge, which I still need to confirm.
+      </p>
+
+      <h2>Debugging stories</h2>
+
+      <div class="case">
+        <h3>1. Reading camera frames in Simulink</h3>
+        <dl>
+          <dt>Symptom</dt><dd>Simulink could drive the vehicle, but camera data wasn't coming through in a usable form.</dd>
+          <dt>Diagnosis</dt><dd>The V-ESI camera output is a raw byte buffer plus parameters (valid bytes, stride, pitch), and the layout is <code>RGB × Width × Height</code>, not the <code>Height × Width × RGB</code> that image viewers expect.</dd>
+          <dt>Fix</dt><dd>A MATLAB function keeps only the valid bytes, reshapes them, and permutes the dimensions into viewer order.</dd>
+        </dl>
+      </div>
+
+      <div class="case">
+        <h3>2. Sensor data that never crossed the network</h3>
+        <dl>
+          <dt>Symptom</dt><dd>RTMaps on a second computer connected to AURELION, but no sensor data ever arrived.</dd>
+          <dt>Diagnosis</dt><dd>Wireshark showed only handshake and synchronization traffic between the machines. The AURELION logs showed the V-ESI publisher bound to <code>127.0.0.1</code>, so the client was trying to read from its own loopback address.</dd>
+          <dt>Fix</dt><dd>Change <code>streamingIp</code> in the AURELION project files from <code>127.0.0.1</code> to the host computer's Ethernet IP. V-ESI now works over a plain Ethernet link, which also simplifies connecting the simulation to our dSPACE AUTERA hardware.</dd>
+        </dl>
+      </div>
+
+      <p>
+        Two smaller lessons from this: early on I tried sending sensor data between machines myself and hit UDP
+        packet-size limits and odd ordering behavior with TCP, so I moved to V-ESI, which handles chunking and processing.
+        And in RTMaps, sensor ID 1 has to be requested as sensor ID 0.
+      </p>
+
+      <h2>Separating control from perception</h2>
+      <p>
+        V-ESI doesn't depend on the vehicle-dynamics channel, which only carries controls and vehicle feedback.
+        That means Simulink can run the vehicle model and control the car while RTMaps connects separately to the
+        sensor streams. Splitting them this way keeps the two jobs independent and easier to debug.
+      </p>
+
+      <h2>Sensors</h2>
+      <p>
+        I've added the sensors we plan to use: an Ouster lidar, Denso radars, and a Leopard Imaging camera. I drafted
+        the JSON configurations from the datasheets with AI assistance and iterated on them in the simulator. Running
+        everything at once maxes out GPU memory, so I'm reducing load by downsampling the lidar and trimming radar
+        features, which use the most memory.
+      </p>
+
+      <h2>What's next</h2>
+      <ul>
+        <li>Optimize the sensor models, then start sensor fusion with four radars and the camera.</li>
+        <li>Speed up simulation time so perception can integrate smoothly with controls.</li>
+        <li>Explore AURELION's REST API so teammates can start and stop simulations remotely, for example during hardware-in-the-loop testing.</li>
+      </ul>
+
+      <p class="todo">Add a photo of the vehicle or team, your start date, and any competition milestones or results.</p>
+    </article>
+
+    <!-- "Next project" link, filled in by site.js -->
+    <a class="next" id="project-next" href="#"></a>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../js/content.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

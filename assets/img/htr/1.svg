@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3ead9"/><stop offset="1" stop-color="#f8e3c9"/></linearGradient>
+    <pattern id="p" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#8a5a1f" stroke-opacity=".08" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#p)"/>
+  <rect x="140" y="120" width="1320" height="760" rx="26" fill="#fff" fill-opacity=".72" stroke="#8a5a1f" stroke-opacity=".25" stroke-width="3"/>
+  <rect x="140" y="120" width="1320" height="70" rx="26" fill="#8a5a1f" fill-opacity=".14"/>
+  <circle cx="190" cy="155" r="11" fill="#8a5a1f" fill-opacity=".5"/><circle cx="226" cy="155" r="11" fill="#8a5a1f" fill-opacity=".3"/><circle cx="262" cy="155" r="11" fill="#8a5a1f" fill-opacity=".2"/>
+  <g fill="#8a5a1f" fill-opacity=".9" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" text-anchor="middle">
+    <text x="800" y="480" font-size="30" letter-spacing="6" fill-opacity=".6">PLACEHOLDER IMAGE</text>
+    <text x="800" y="550" font-size="58" font-weight="700">Handwritten line crop</text>
+    <text x="800" y="620" font-size="26" fill-opacity=".65">Replace with a screenshot, then update js/content.js</text>
+    <text x="800" y="800" font-size="22" fill-opacity=".45" font-family="ui-monospace, Menlo, monospace">assets/img/htr/1.svg</text>
+  </g>
+</svg>

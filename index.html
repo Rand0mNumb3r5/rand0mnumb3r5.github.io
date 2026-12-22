@@ -1,6 +1,82 @@
-<html>
-  <body>
-    <h1>Hello!</h1>
-    <p>My first GitHub Pages site.</p>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jason Konecnik · Software for autonomous &amp; robotic systems</title>
+  <meta name="description" content="Portfolio of Jason Konecnik, a Virginia Tech computer science student working on autonomous vehicles, simulation, and document-recognition research.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- data-root="" tells site.js this page sits at the site root. -->
+<body data-root="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>   <!-- filled by site.js -->
+
+  <main id="main">
+    <!-- HERO: text comes from SITE in js/content.js (data-site="<field>") -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="status" data-site="status"></p>
+        <h1 data-site="name"></h1>
+        <p class="lede" data-site="tagline"></p>
+        <p class="intro" data-site="intro"></p>
+        <div class="btn-row" id="hero-links">
+          <a class="btn primary" href="#projects">See my work</a>
+          <!-- contact buttons are added here by site.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS: one row per entry in PROJECTS (js/content.js) -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Selected work</p>
+          <h2>Projects</h2>
+          <p class="sub">Click through the images, then open a project for the full write-up.</p>
+        </div>
+        <div id="project-list"></div>
+        <noscript><p>This page needs JavaScript to display the project list.</p></noscript>
+      </div>
+    </section>
+
+    <!-- SKILLS: from SKILLS in js/content.js -->
+    <section id="skills" class="section alt">
+      <div class="wrap">
+        <div class="section-head"><p class="kicker">Toolbox</p><h2>Skills</h2></div>
+        <div id="skills-grid" class="skill-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT: from ABOUT in js/content.js -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="section-head"><p class="kicker">Background</p><h2>About me</h2></div>
+        <div class="about-grid">
+          <div id="about-body"></div>
+          <dl id="about-facts" class="facts"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Say hello</p>
+          <h2>Get in touch</h2>
+          <p class="sub">I'm looking for a Summer 2027 internship. The best way to reach me is email.</p>
+        </div>
+        <div class="btn-row" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Order matters: content first, then the script that uses it. -->
+  <script src="js/content.js"></script>
+  <script src="js/site.js"></script>
+</body>
 </html>
